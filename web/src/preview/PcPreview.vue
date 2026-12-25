@@ -42,10 +42,14 @@ onBeforeUnmount(() => {
     <p v-if="failed">This browser can't show the 3D preview.</p>
     <template v-else>
       <div ref="frame" class="frame">
-        <canvas ref="canvas" role="img" :aria-label="`3D preview of ${name}, drag to turn`" />
+        <canvas ref="canvas" role="img" :aria-label="`3D preview of ${name}, drag to turn, pinch to zoom`" />
         <span v-for="part in parts" :key="part.id" ref="labels" class="label" :class="{ shown: apart }">
           {{ part.role }}
         </span>
+        <div class="zoom">
+          <button type="button" aria-label="Zoom in" @click="stage?.zoomIn()">+</button>
+          <button type="button" aria-label="Zoom out" @click="stage?.zoomOut()">−</button>
+        </div>
       </div>
       <button type="button" @click="apart = !apart">{{ apart ? 'Put it back together' : 'Look inside' }}</button>
     </template>
@@ -92,6 +96,23 @@ canvas {
   &.shown {
     opacity: 1;
     transition-delay: 0.4s;
+  }
+}
+
+.zoom {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: grid;
+
+  button {
+    width: 44px;
+    padding: 0;
+    font-size: 22px;
+
+    + button {
+      border-top: 0;
+    }
   }
 }
 </style>

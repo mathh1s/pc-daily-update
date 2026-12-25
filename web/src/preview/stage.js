@@ -16,7 +16,19 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import { createPc } from './pc'
 
 const turn = MathUtils.degToRad(50)
+const home = new Vector3(0, 2.15, 0)
+const deepestZoom = 4
+const zoomStep = 1.5
 const calm = matchMedia('(prefers-reduced-motion: reduce)')
+
+function keepPageScrolling(canvas) {
+  canvas.style.touchAction = 'pan-y'
+  const onWheel = (event) => event.ctrlKey || event.metaKey || event.stopImmediatePropagation()
+  const onTouch = (event) => event.touches.length > 1 && event.cancelable && event.preventDefault()
+  canvas.addEventListener('wheel', onWheel, { capture: true })
+  canvas.addEventListener('touchstart', onTouch, { passive: false })
+  canvas.addEventListener('touchmove', onTouch, { passive: false })
+}
 
 function createLights() {
   const sun = new DirectionalLight('#ffffff', 2.6)
@@ -56,28 +68,50 @@ export function createStage(canvas, card, labels) {
 
   const camera = new PerspectiveCamera(22, 1, 0.1, 120)
   const controls = new OrbitControls(camera, canvas)
-  controls.target.set(0, 2.15, 0)
+  controls.target.copy(home)
   camera.position.set(-1.5, 6, 20)
   controls.enableDamping = !calm.matches
-  controls.enablePan = false
-  controls.enableZoom = false
+  controls.zoomToCursor = true
   controls.maxPolarAngle = Math.PI * 0.5
-  // Lets phones scroll the page over the canvas
-  canvas.style.touchAction = 'pan-y'
+  keepPageScrolling(canvas)
 
   const point = new Vector3()
   let spread = 0
   let goal = 0
   let last = 0
   let frame = 0
+  let fitted = camera.position.distanceTo(home)
+  let pendingZoom = 0
+
+  function setDistance(distance) {
+    camera.position.sub(controls.target).setLength(distance).add(controls.target)
+  }
 
   function arrange() {
     pc.setSpread(spread)
     pc.object.position.x = spread
-    const distance = Math.max(MathUtils.lerp(15.5, 17, spread), MathUtils.lerp(17, 20.5, spread) / camera.aspect)
-    camera.position.sub(controls.target).setLength(distance)
-    controls.target.y = MathUtils.lerp(2.15, 1.95, spread)
-    camera.position.add(controls.target)
+    const zoom = fitted / controls.getDistance()
+    fitted = Math.max(MathUtils.lerp(15.5, 17, spread), MathUtils.lerp(17, 20.5, spread) / camera.aspect)
+    controls.minDistance = fitted / deepestZoom
+    controls.maxDistance = fitted
+    setDistance(fitted / zoom)
+  }
+
+  function applyPendingZoom(seconds) {
+    const rest = calm.matches ? 0 : MathUtils.damp(pendingZoom, 0, 10, seconds)
+    const step = pendingZoom - rest
+    pendingZoom = Math.abs(rest) < 0.001 ? 0 : rest
+    setDistance(MathUtils.clamp(controls.getDistance() / Math.exp(step), controls.minDistance, controls.maxDistance))
+    queue()
+  }
+
+  // Zooming out leads back to the middle, so the PC can't get lost
+  function limitPan() {
+    const reach = 3 * (1 - controls.getDistance() / fitted)
+    const wanted = point.copy(controls.target).sub(home).clampLength(0, Math.max(reach, 0)).add(home)
+    const correction = wanted.sub(controls.target)
+    controls.target.add(correction)
+    camera.position.add(correction)
   }
 
   function placeLabels() {
@@ -99,7 +133,9 @@ export function createStage(canvas, card, labels) {
       arrange()
       queue()
     }
+    if (pendingZoom) applyPendingZoom(seconds)
     controls.update()
+    limitPan()
     renderer.render(scene, camera)
     if (spread) placeLabels()
   }
@@ -113,6 +149,14 @@ export function createStage(canvas, card, labels) {
   return {
     setApart(isApart) {
       goal = isApart ? 1 : 0
+      queue()
+    },
+    zoomIn() {
+      pendingZoom += Math.log(zoomStep)
+      queue()
+    },
+    zoomOut() {
+      pendingZoom -= Math.log(zoomStep)
       queue()
     },
     resize(width, height) {
