@@ -25,7 +25,9 @@ The history lives in the `prices` volume. If a price can't be read, the last one
 
 ## Change parts
 
-Edit `internal/catalog/catalog.json` and rebuild. `url` has to be an Alternate product page. A new part needs a new `id`, because the history belongs to the `id`.
+Edit `internal/catalog/catalog.json` and rebuild. `url` has to be an Alternate product page. A new part needs a new `id`, because the history belongs to the `id`. Each PC lists its parts by `id` under `builds`.
+
+For a graphics card, `card` holds the size and fan count the 3D preview uses. The other parts are modeled in `web/src/preview/models`.
 
 ## Develop
 
