@@ -2,6 +2,7 @@
 import BuildCard from './builds/BuildCard.vue'
 import GrandTotal from './builds/GrandTotal.vue'
 import { useSelection } from './builds/useSelection'
+import PriceHistory from './history/PriceHistory.vue'
 import PartList from './parts/PartList.vue'
 
 const props = defineProps({ overview: { type: Object, required: true } })
@@ -31,6 +32,7 @@ const builds = useSelection(props.overview)
       </div>
     </section>
     <PartList :parts="overview.parts" :builds="builds" />
+    <PriceHistory :builds="builds" :overview="overview" />
   </main>
 </template>
 
