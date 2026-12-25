@@ -1,50 +1,40 @@
 <script setup>
-import { computed } from 'vue'
-import { partsOf } from '../builds/totals'
+import { formatPrice } from '../overview/format'
 import PartRow from './PartRow.vue'
-import { currentPrice } from './price'
 
-const props = defineProps({
+defineProps({
   parts: { type: Array, required: true },
-  builds: { type: Array, required: true },
+  shipping: { type: Number, required: true },
+  checked: { type: String, required: true },
 })
-
-const used = computed(() =>
-  props.parts
-    .map((part) => ({ part, builds: props.builds.filter((build) => partsOf(build, props.parts).includes(part)) }))
-    .filter((row) => row.builds.length)
-    .sort((a, b) => currentPrice(b.part) - currentPrice(a.part)),
-)
-
-const describe = (builds) => (builds.length === props.builds.length ? 'both PCs' : builds[0].name)
 </script>
 
 <template>
-  <section class="band band--panel">
-    <div class="inner">
-      <h2>What each part costs</h2>
-      <p class="intro">Every part links to Alternate, where its price is checked once a day.</p>
-      <ul>
-        <PartRow
-          v-for="{ part, builds: users } in used"
-          :key="part.id"
-          :part="part"
-          :highest="currentPrice(used[0].part)"
-          :used-by="describe(users)"
-        />
-      </ul>
-    </div>
-  </section>
+  <ul>
+    <PartRow v-for="part in parts" :key="part.id" :part="part" :checked="checked" />
+    <li class="shipping">
+      <span>Shipping</span>
+      <span class="num">{{ formatPrice(shipping) }}</span>
+    </li>
+  </ul>
 </template>
 
 <style scoped lang="scss">
-.intro {
-  margin: 10px 0 20px;
-}
-
 ul {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.shipping {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--line);
+
+  .num {
+    font-size: 18px;
+    font-weight: 600;
+  }
 }
 </style>

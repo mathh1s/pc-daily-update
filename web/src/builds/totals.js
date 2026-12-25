@@ -1,8 +1,6 @@
 import { currentPrice } from '../parts/price'
 
-export function partsOf(build, parts) {
-  return parts.filter((part) => part.slot === 'shared' || part.id === build.gpu || part.id === build.ram)
-}
+export const partsOf = (build, parts) => build.parts.map((id) => parts.find((part) => part.id === id))
 
 export function totalOf(build, overview, priceOf = currentPrice) {
   return partsOf(build, overview.parts).reduce((sum, part) => sum + priceOf(part), overview.shipping)

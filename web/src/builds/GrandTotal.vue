@@ -1,23 +1,17 @@
 <script setup>
 import { computed } from 'vue'
-import { formatDay, formatPrice } from '../overview/format'
-import { latest } from '../parts/price'
+import { formatPrice } from '../overview/format'
 import { totalOf } from './totals'
 
-const props = defineProps({
-  builds: { type: Array, required: true },
-  overview: { type: Object, required: true },
-})
+const props = defineProps({ overview: { type: Object, required: true } })
 
-const total = computed(() => props.builds.reduce((sum, build) => sum + totalOf(build, props.overview), 0))
-const checked = computed(() => props.overview.parts.map((part) => latest(part).date).sort().at(-1))
+const total = computed(() => props.overview.builds.reduce((sum, build) => sum + totalOf(build, props.overview), 0))
 </script>
 
 <template>
   <div class="total">
-    <p>Both together, with shipping</p>
+    <p>Both PCs together</p>
     <p class="figure num">{{ formatPrice(total) }}</p>
-    <p>Last price check: {{ formatDay(checked) }}</p>
   </div>
 </template>
 
@@ -25,7 +19,7 @@ const checked = computed(() => props.overview.parts.map((part) => latest(part).d
 .total {
   display: grid;
   gap: 8px;
-  padding: 20px;
+  padding: 16px 20px;
   background: #0b0d0f;
   color: #c3ccd3;
   font-size: 15px;
@@ -33,6 +27,6 @@ const checked = computed(() => props.overview.parts.map((part) => latest(part).d
 
 .figure {
   color: #fff;
-  font-size: clamp(40px, 5.2vw, 64px);
+  font-size: clamp(34px, 4.4vw, 52px);
 }
 </style>

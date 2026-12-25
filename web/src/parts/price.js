@@ -2,8 +2,6 @@ export const latest = (part) => part.history.at(-1)
 
 export const currentPrice = (part) => latest(part).price
 
-export function lastChange(part) {
-  const now = currentPrice(part)
-  const before = part.history.findLast((point) => point.price !== now)
-  return before ? now - before.price : 0
-}
+export const previousPrice = (part) => part.history.findLast((point) => point.price !== currentPrice(part))?.price
+
+export const lastCheck = (parts) => parts.map((part) => latest(part).date).sort().at(-1)

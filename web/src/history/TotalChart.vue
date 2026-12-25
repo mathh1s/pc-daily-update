@@ -69,8 +69,7 @@ const summary = computed(() =>
 
 <style scoped lang="scss">
 .frame {
-  padding: 12px;
-  background: var(--panel);
+  overflow: hidden;
 }
 
 svg {

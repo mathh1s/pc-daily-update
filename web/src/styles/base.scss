@@ -69,8 +69,7 @@ a {
   outline-offset: 2px;
 }
 
-button,
-select {
+button {
   min-height: 44px;
   padding: 0 14px;
   border: 1px solid var(--line);
@@ -78,8 +77,5 @@ select {
   background: var(--bg);
   color: var(--ink);
   font: 500 16px var(--body);
-}
-
-button {
   cursor: pointer;
 }

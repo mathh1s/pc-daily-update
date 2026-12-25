@@ -14,9 +14,9 @@ const changes = computed(() => priceChanges(props.overview.parts).slice(0, 12))
 </script>
 
 <template>
-  <section class="band">
+  <section class="band band--panel">
     <div class="inner history">
-      <h2>How the totals moved</h2>
+      <h2>Price history</h2>
       <TotalChart v-if="timeline.length > 1" :timeline="timeline" :builds="builds" />
       <p v-else>Tracking started on {{ formatDay(timeline[0].date) }}. The chart appears after the next daily check.</p>
       <ul v-if="changes.length">

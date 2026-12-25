@@ -5,6 +5,7 @@ import (
 	_ "embed"
 	"encoding/json"
 	"fmt"
+	"slices"
 )
 
 //go:embed catalog.json
@@ -13,19 +14,27 @@ var raw []byte
 type Part struct {
 	ID         string  `json:"id"`
 	Slot       string  `json:"slot"`
+	Role       string  `json:"role"`
 	Name       string  `json:"name"`
-	Detail     string  `json:"detail"`
 	URL        string  `json:"url"`
-	LengthMm   int     `json:"lengthMm,omitempty"`
+	Card       *Card   `json:"card,omitempty"`
 	StartPrice float64 `json:"startPrice"`
 }
 
+type Card struct {
+	LengthMm    int  `json:"lengthMm"`
+	HeightMm    int  `json:"heightMm"`
+	ThicknessMm int  `json:"thicknessMm"`
+	Fans        int  `json:"fans"`
+	Lit         bool `json:"lit,omitempty"`
+	SilverTrim  bool `json:"silverTrim,omitempty"`
+}
+
 type Build struct {
-	ID     string `json:"id"`
-	Name   string `json:"name"`
-	Accent string `json:"accent"`
-	GPU    string `json:"gpu"`
-	RAM    string `json:"ram"`
+	ID     string   `json:"id"`
+	Name   string   `json:"name"`
+	Accent string   `json:"accent"`
+	Parts  []string `json:"parts"`
 }
 
 type Catalog struct {
@@ -40,6 +49,13 @@ func Load() (Catalog, error) {
 	var c Catalog
 	if err := json.Unmarshal(raw, &c); err != nil {
 		return Catalog{}, fmt.Errorf("read catalog: %w", err)
+	}
+	for _, build := range c.Builds {
+		for _, id := range build.Parts {
+			if !slices.ContainsFunc(c.Parts, func(p Part) bool { return p.ID == id }) {
+				return Catalog{}, fmt.Errorf("%s lists unknown part %q", build.Name, id)
+			}
+		}
 	}
 	return c, nil
 }
