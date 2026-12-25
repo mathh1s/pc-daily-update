@@ -23,9 +23,12 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)')
 
 function keepPageScrolling(canvas) {
   canvas.style.touchAction = 'pan-y'
-  const onWheel = (event) => event.ctrlKey || event.metaKey || event.stopImmediatePropagation()
+  const frame = canvas.parentElement
+  const isFocused = () => frame.contains(document.activeElement)
+  const onWheel = (event) => isFocused() || event.ctrlKey || event.metaKey || event.stopImmediatePropagation()
   const onTouch = (event) => event.touches.length > 1 && event.cancelable && event.preventDefault()
   canvas.addEventListener('wheel', onWheel, { capture: true })
+  frame.addEventListener('mouseleave', () => isFocused() && document.activeElement.blur())
   canvas.addEventListener('touchstart', onTouch, { passive: false })
   canvas.addEventListener('touchmove', onTouch, { passive: false })
 }
