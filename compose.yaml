@@ -1,0 +1,14 @@
+services:
+  pc-daily-update:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "${PORT:?set PORT}:8080"
+    environment:
+      TZ: ${TZ:-Europe/Berlin}
+      UPDATE_AT: ${UPDATE_AT:-06:17}
+    volumes:
+      - prices:/data
+
+volumes:
+  prices:
