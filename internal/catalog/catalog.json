@@ -1,0 +1,22 @@
+{
+  "budget": 1300,
+  "shipping": 7.99,
+  "startDate": "2026-12-25",
+  "parts": [
+    { "id": "gre", "slot": "gpu", "name": "ASRock RX 9070 GRE 12 GB", "detail": "Graphics card", "lengthMm": 290, "startPrice": 816, "url": "https://www.alternate.de/ASRock/Radeon-RX-9070-GRE-Challenger-12GB-Grafikkarte/html/product/100231680" },
+    { "id": "xt16", "slot": "gpu", "name": "XFX RX 9060 XT 16 GB", "detail": "Graphics card", "lengthMm": 290, "startPrice": 819, "url": "https://www.alternate.de/XFX/Radeon-RX-9060-XT-Swift-OC-Triple-Fan-Grafikkarte/html/product/100133859" },
+    { "id": "ti", "slot": "gpu", "name": "ASUS RTX 5060 Ti 8 GB", "detail": "Graphics card", "lengthMm": 229, "startPrice": 608, "url": "https://www.alternate.de/ASUS/GeForce-RTX-5060-Ti-DUAL-OC-8GB-Grafikkarte/html/product/100124333" },
+    { "id": "rtx", "slot": "gpu", "name": "ASUS RTX 5060 8 GB", "detail": "Graphics card", "lengthMm": 228, "startPrice": 547, "url": "https://www.alternate.de/ASUS/GeForce-RTX-5060-DUAL-OC-Edition-Advanced-8GB-Grafikkarte/html/product/100208072" },
+    { "id": "ram16", "slot": "ram", "name": "Patriot Viper Steel 16 GB", "detail": "RAM, 2x 8 GB DDR4-3200", "startPrice": 134.9, "url": "https://www.alternate.de/Patriot/DIMM-16-GB-DDR4-3200-2x-8-GB-Dual-Kit-Arbeitsspeicher/html/product/1528127" },
+    { "id": "ram32", "slot": "ram", "name": "G.Skill Ripjaws V 32 GB", "detail": "RAM, 2x 16 GB DDR4-3200", "startPrice": 247.9, "url": "https://www.alternate.de/G-Skill/DIMM-32-GB-DDR4-3200-2x-16-GB-Dual-Kit-Arbeitsspeicher/html/product/1230516" },
+    { "id": "cpu", "slot": "shared", "name": "AMD Ryzen 5 5600", "detail": "Processor, cooler included", "startPrice": 142.9, "url": "https://www.alternate.de/AMD/Ryzen-5-5600-Prozessor/html/product/1831263" },
+    { "id": "board", "slot": "shared", "name": "ASUS PRIME B550M-A WIFI II", "detail": "Mainboard", "startPrice": 118.16, "url": "https://www.alternate.de/ASUS/PRIME-B550M-A-WIFI-II-Mainboard/html/product/1797159" },
+    { "id": "ssd", "slot": "shared", "name": "Kingston NV3 1 TB", "detail": "SSD", "startPrice": 148.9, "url": "https://www.alternate.de/Kingston/NV3-1-TB-SSD/html/product/100070710" },
+    { "id": "psu", "slot": "shared", "name": "be quiet! System Power 11 650W", "detail": "Power supply", "startPrice": 62.9, "url": "https://www.alternate.de/be-quiet/System-Power-11-650W-ATX3-1-PC-Netzteil/html/product/100129343" },
+    { "id": "case", "slot": "shared", "name": "Endorfy Signum 300 Core", "detail": "Case, 2 fans included", "startPrice": 39.3, "url": "https://www.alternate.de/ENDORFY/Signum-300-Core-Tower-Geh%C3%A4use/html/product/1878234" }
+  ],
+  "builds": [
+    { "id": "mathis", "name": "Mathis's PC", "accent": "blue", "gpu": "gre", "ram": "ram16" },
+    { "id": "brother", "name": "Brother's PC", "accent": "orange", "gpu": "ti", "ram": "ram16" }
+  ]
+}
