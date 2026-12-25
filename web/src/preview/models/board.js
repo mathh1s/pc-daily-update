@@ -1,60 +1,57 @@
-import { size } from './case'
 import { createFan } from './fan'
+import { onBoard } from './layout'
 import { materials } from './materials'
 import { box, disc, group } from './shapes'
 
 const side = 2.44
-const surface = size.width / 2 - 0.28
 
-export const socket = {
-  x: surface - 0.03,
-  rear: -size.depth / 2 + 0.08,
-  top: size.height - 0.2,
+function createBoard() {
+  const chip = (material, size, out, down, forward, radius) => box(material, size, onBoard(out, down, forward), radius)
+  return group(
+    'board',
+    chip(materials.board, [0.02, side, side], -0.01, side / 2, side / 2),
+    chip(materials.silver, [0.3, 0.42, 0.36], 0.15, 0.3, 0.18),
+    chip(materials.slot, [0.32, 0.4, 0.36], 0.16, 0.73, 0.18),
+    chip(materials.silver, [0.3, 0.58, 0.36], 0.15, 1.26, 0.18),
+    ...[0, 1, 2, 3].map((i) => chip(materials.silver, [0.3, 0.86, 0.07], 0.15, 0.72, 0.5 + i * 0.09)),
+    chip(materials.slot, [0.05, 0.62, 0.62], 0.025, 0.91, 1.3),
+    ...[1.87, 1.97, 2.08, 2.18].map((forward) => chip(materials.slot, [0.08, 1.42, 0.06], 0.04, 0.9, forward)),
+    chip(materials.slot, [0.11, 0.07, 0.9], 0.055, 1.84, 1.0),
+    ...[2.04, 2.25].map((down) => chip(materials.slot, [0.11, 0.07, 0.26], 0.055, down, 0.68)),
+    chip(materials.silver, [0.09, 0.4, 0.4], 0.045, 2.0, 1.84, 0.02),
+    chip(materials.slot, [0.12, 0.5, 0.1], 0.06, 0.95, 2.38),
+  )
 }
 
-const at = (down, forward) => [socket.top - down, socket.rear + forward]
-
 function createCooler() {
-  const [y, z] = at(0.8, 0.95)
-  const fins = disc(materials.heatsink, 0.47, 0.32)
-  const fan = createFan(0.47, 7)
-  fins.rotation.z = Math.PI / 2
-  fins.position.x = -0.2
+  const base = disc(materials.fins, 0.44, 0.3)
+  const shroud = disc(materials.plastic, 0.49, 0.2)
+  const fan = createFan(0.46, 7)
+  base.rotation.z = shroud.rotation.z = Math.PI / 2
+  base.position.x = -0.2
+  shroud.position.x = -0.42
   fan.rotation.y = -Math.PI / 2
-  fan.position.x = -0.42
-  const cooler = group('cooler', fins, fan)
-  cooler.position.set(socket.x, y, z)
+  fan.position.x = -0.54
+  const cooler = group('cpu', base, shroud, fan)
+  cooler.position.set(...onBoard(0, 0.91, 1.3))
   return cooler
 }
 
-function createRam() {
-  const [y] = at(0.82, 0)
-  const sticks = [1.72, 1.92].map((forward) =>
-    box(materials.ram, [0.36, 1.33, 0.07], [socket.x - 0.2, y, socket.rear + forward]),
+const createRam = () =>
+  group(
+    'ram',
+    ...[1.97, 2.18].flatMap((forward) => [
+      box(materials.ram, [0.36, 1.33, 0.07], onBoard(0.26, 0.9, forward), 0.02),
+      box(materials.gold, [0.05, 1.28, 0.02], onBoard(0.07, 0.9, forward)),
+    ]),
   )
-  return group('ram', ...sticks)
-}
 
-export function createBoard() {
-  const [middle, center] = at(side / 2, side / 2)
-  const [ioY, ioZ] = at(0.7, 0.12)
-  const [slotY, slotZ] = at(1.62, 0.95)
-  const [chipY, chipZ] = at(2.05, 1.95)
-  const [ssdY, ssdZ] = at(1.44, 1)
-
-  const board = group(
-    'board',
-    box(materials.board, [0.03, side, side], [surface, middle, center]),
-    box(materials.metal, [0.3, 1.1, 0.16], [socket.x - 0.15, ioY, ioZ]),
-    box(materials.heatsink, [0.16, 0.9, 0.18], [socket.x - 0.08, ioY, ioZ + 0.24], 0.03),
-    box(materials.slot, [0.1, 0.08, 0.9], [socket.x - 0.05, slotY, slotZ]),
-    box(materials.heatsink, [0.08, 0.46, 0.46], [socket.x - 0.04, chipY, chipZ], 0.03),
-  )
-  const ssd = group(
+const createSsd = () =>
+  group(
     'ssd',
-    box(materials.board, [0.03, 0.22, 0.8], [socket.x - 0.04, ssdY, ssdZ]),
-    box(materials.slot, [0.02, 0.16, 0.5], [socket.x - 0.06, ssdY, ssdZ]),
-    box(materials.gold, [0.032, 0.2, 0.04], [socket.x - 0.04, ssdY, ssdZ - 0.4]),
+    box(materials.board, [0.02, 0.22, 0.8], onBoard(0.08, 1.6, 1.13)),
+    box(materials.fins, [0.015, 0.18, 0.62], onBoard(0.1, 1.6, 1.1)),
+    box(materials.gold, [0.022, 0.2, 0.04], onBoard(0.08, 1.6, 1.52)),
   )
-  return [board, createCooler(), createRam(), ssd]
-}
+
+export const createMainboard = () => [createBoard(), createCooler(), createRam(), createSsd()]

@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { formatPrice } from '../overview/format'
 import PartList from '../parts/PartList.vue'
+import PcPreview from '../preview/PcPreview.vue'
 import BudgetBar from './BudgetBar.vue'
 import { partsOf, totalOf } from './totals'
 
@@ -21,6 +22,7 @@ const total = computed(() => totalOf(props.build, props.overview))
       <h2>{{ build.name }}</h2>
       <p class="figure num">{{ formatPrice(total) }}</p>
     </div>
+    <PcPreview :name="build.name" :parts="parts" />
     <BudgetBar :total="total" :budget="overview.budget" />
     <PartList :parts="parts" :shipping="overview.shipping" :checked="checked" />
   </article>
