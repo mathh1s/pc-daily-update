@@ -32,7 +32,7 @@ export function createGpu({ lengthMm, heightMm, thicknessMm, fans, lit, silverTr
   }
   if (lit) card.add(box(materials.light, [0.02, 0.05, length * 0.38], [edge - 0.005, face + 0.05, -length * 0.27]))
 
-  const [x, y, z] = onBoard(0.09 + height / 2, 1.8, 0.02 + length / 2)
+  const [x, y, z] = onBoard(0.12 + height / 2, 1.8, 0.02 + length / 2)
   card.position.set(x, y - thickness / 2, z)
   return card
 }

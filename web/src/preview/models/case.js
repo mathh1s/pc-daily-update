@@ -12,9 +12,12 @@ const seam = half.depth - frontDepth
 const bodyDepth = depth - frontDepth
 const bodyCenter = -frontDepth / 2
 
-function caseFan(y, z) {
+// Beside the ports of the mainboard, close to the glass
+const rearFan = { x: -0.43, y: 3.4 }
+
+function caseFan(x, y, z) {
   const fan = createFramedFan(1.2, 0.25)
-  fan.position.set(0, y, z)
+  fan.position.set(x, y, z)
   return fan
 }
 
@@ -43,10 +46,10 @@ function createShell() {
       box(materials.steel, [width, 0.05, 0.3], [0, height - 0.025, bodyCenter + z * (bodyDepth / 2 - 0.15)]),
     ),
     topMesh,
-    perforated(1.2, 1.2, [0, 3.4, -half.depth + 0.02]),
-    box(materials.steel, [0.55, 3, sheet], [-half.width + 0.28, 2.7, -half.depth + 0.015]),
+    perforated(1.2, 1.2, [rearFan.x, rearFan.y, -half.depth + 0.02]),
+    box(materials.steel, [0.52, 1.6, sheet], [-half.width + 0.3, 2, -half.depth + 0.015]),
     box(materials.steel, [0.45, 1.5, sheet], [half.width - 0.24, 3.45, -half.depth + 0.015]),
-    box(materials.steel, [width, 0.3, sheet], [0, height - 0.17, -half.depth + 0.015]),
+    box(materials.steel, [width - 0.06, 0.3, sheet], [0, height - 0.17, -half.depth + 0.015]),
     box(materials.steel, [0.45, 1.6, sheet], [half.width - 0.24, 2, -half.depth + 0.015]),
     ...slotCovers,
     box(materials.inside, [1.75, sheet, bodyDepth - 0.1], [-0.18, shroudTop, bodyCenter]),
@@ -100,5 +103,5 @@ export const createCase = () => [
   createShell(),
   createFront(),
   createGlass(),
-  group('fans', caseFan(2.25, seam - 0.13), caseFan(3.4, -half.depth + 0.17)),
+  group('fans', caseFan(0, 2.25, seam - 0.13), caseFan(rearFan.x, rearFan.y, -half.depth + 0.17)),
 ]
