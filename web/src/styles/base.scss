@@ -1,0 +1,70 @@
+@use './tokens';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.5 var(--body);
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+.figure {
+  font-family: var(--display);
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+h1 {
+  font-size: clamp(32px, 5vw, 48px);
+}
+
+h2 {
+  font-size: clamp(24px, 3.4vw, 32px);
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.soft {
+  color: var(--soft);
+  font-size: 14px;
+}
+
+.band {
+  padding: clamp(24px, 3.5vw, 48px) max(5vw, 16px);
+
+  &--panel {
+    background: var(--panel);
+  }
+
+  > .inner {
+    max-width: 1240px;
+    margin: auto;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--alarm);
+  outline-offset: 2px;
+}

@@ -1,0 +1,15 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#d5dbe0, #16191c);
+  --panel: light-dark(#ffffff, #22272b);
+  --stage: light-dark(#e9edf0, #2b3238);
+  --ink: light-dark(#0b0d0f, #f2f5f7);
+  --soft: light-dark(#4a545c, #a9b4bc);
+  --line: light-dark(#b3bcc3, #3b434a);
+  --bar: light-dark(#0b0d0f, #dfe5e9);
+  --alarm: light-dark(#c81a10, #ff5a4d);
+  --blue: light-dark(#1762c4, #6db0ff);
+  --orange: light-dark(#a84a00, #ff9d4d);
+  --display: 'Inter Tight Variable', system-ui, sans-serif;
+  --body: 'Inter Variable', system-ui, sans-serif;
+}
