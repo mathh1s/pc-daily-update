@@ -44,6 +44,7 @@ a {
 }
 
 .price {
+  flex: none;
   padding-top: 21px;
   text-align: end;
   font-size: 18px;
